@@ -1,8 +1,8 @@
 cask "aerospace-composite" do
-  version "0.0.0-SNAPSHOT.fcf9f47e3b02+PR2057+PR2062"
-  sha256 "8b8dd4d729fa2b863477d2d0fb40553363581abe5ccec1bfa277d3bd09b8b3d9"
+  version "0.0.0-SNAPSHOT.67874efa38b9+PR2057+PR2062"
+  sha256 "d1b40661d9e6fba4c3ef522242997a03a2ba0bca0285c446cd5f38c8d4eb7c80"
 
-  url "https://github.com/vadika/AeroSpace-composite/releases/download/aerospace-testing-fcf9f47e3b02/AeroSpace-v0.0.0-SNAPSHOT.fcf9f47e3b02+PR2057+PR2062.zip"
+  url "https://github.com/vadika/AeroSpace-composite/releases/download/aerospace-testing-67874efa38b9/AeroSpace-v0.0.0-SNAPSHOT.67874efa38b9+PR2057+PR2062.zip"
   name "AeroSpace"
   desc "Composite test build of AeroSpace"
   homepage "https://github.com/nikitabobko/AeroSpace"
@@ -12,22 +12,22 @@ cask "aerospace-composite" do
 
   postflight_steps do
     run "/usr/bin/xattr",
-        args: ["-d", "com.apple.quarantine", "{{staged_path}}/AeroSpace-v0.0.0-SNAPSHOT.fcf9f47e3b02+PR2057+PR2062/bin/aerospace"],
+        args: ["-d", "com.apple.quarantine", "{{staged_path}}/AeroSpace-v0.0.0-SNAPSHOT.67874efa38b9+PR2057+PR2062/bin/aerospace"],
         must_succeed: false
     run "/usr/bin/xattr",
         args: ["-d", "com.apple.quarantine", "{{appdir}}/AeroSpace.app"],
         must_succeed: false
   end
 
-  app "AeroSpace-v0.0.0-SNAPSHOT.fcf9f47e3b02+PR2057+PR2062/AeroSpace.app"
-  binary "AeroSpace-v0.0.0-SNAPSHOT.fcf9f47e3b02+PR2057+PR2062/bin/aerospace"
+  app "AeroSpace-v0.0.0-SNAPSHOT.67874efa38b9+PR2057+PR2062/AeroSpace.app"
+  binary "AeroSpace-v0.0.0-SNAPSHOT.67874efa38b9+PR2057+PR2062/bin/aerospace"
 
-  binary "AeroSpace-v0.0.0-SNAPSHOT.fcf9f47e3b02+PR2057+PR2062/shell-completion/zsh/_aerospace",
+  binary "AeroSpace-v0.0.0-SNAPSHOT.67874efa38b9+PR2057+PR2062/shell-completion/zsh/_aerospace",
       target: "#{HOMEBREW_PREFIX}/share/zsh/site-functions/_aerospace"
-  binary "AeroSpace-v0.0.0-SNAPSHOT.fcf9f47e3b02+PR2057+PR2062/shell-completion/bash/aerospace",
+  binary "AeroSpace-v0.0.0-SNAPSHOT.67874efa38b9+PR2057+PR2062/shell-completion/bash/aerospace",
       target: "#{HOMEBREW_PREFIX}/etc/bash_completion.d/aerospace"
-  binary "AeroSpace-v0.0.0-SNAPSHOT.fcf9f47e3b02+PR2057+PR2062/shell-completion/fish/aerospace.fish",
+  binary "AeroSpace-v0.0.0-SNAPSHOT.67874efa38b9+PR2057+PR2062/shell-completion/fish/aerospace.fish",
       target: "#{HOMEBREW_PREFIX}/share/fish/vendor_completions.d/aerospace.fish"
 
-  Dir["#{staged_path}/AeroSpace-v0.0.0-SNAPSHOT.fcf9f47e3b02+PR2057+PR2062/manpage/*"].each { |man| manpage man }
+  Dir["#{staged_path}/AeroSpace-v0.0.0-SNAPSHOT.67874efa38b9+PR2057+PR2062/manpage/*"].each { |man| manpage man }
 end
